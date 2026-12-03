@@ -81,3 +81,11 @@ body[data-felt="imperial"] .table .felt::before { background: radial-gradient(el
 /* owner items in the collection */
 .shop-item.owner-item { border-color: rgba(242, 193, 78, .7) !important; background: linear-gradient(160deg, rgba(242, 193, 78, .12), transparent 60%) !important; }
 .shop-item.owner-item em { color: #F2C14E !important; font-weight: 700; }
+
+/* ----- everyone's own drawn portrait (replaces the initials) ----- */
+.dp { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.dp .ptsvg { display: block; width: 100%; height: 100%; }
+:is(.avatar, .mini-avatar, .big-avatar, .mb-av, .nm-avatar, .mini-av, .mt-av, .rt-seat):has(> .dp) { padding: 0 !important; overflow: hidden; }
+/* inside a frame skin the portrait sits in the middle, the frame around it */
+.pf .pf-in { display: block; width: 76%; height: 76%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.pf .pf-in .dp { width: 100%; height: 100%; }

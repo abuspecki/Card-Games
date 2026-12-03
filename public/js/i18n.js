@@ -360,7 +360,9 @@
     'Spin': 'Effet', 'Follow': 'Nachläufer', 'Draw back': 'Rückzieher', 'Right': 'Rechts', 'Left': 'Links',
     'Spin: tap where the cue hits the cue ball (top: follow, bottom: draw, sides: english). Double-tap to reset.': 'Effet: tippe, wo der Queue die Weiße trifft (oben: Nachläufer, unten: Rückzieher, seitlich: Effet). Doppeltippen setzt zurück.',
     "The House's Crown": 'Die Krone des Hauses', 'Royal Obsidian': 'Königlicher Obsidian', 'Imperial Velvet': 'Imperial-Samt', 'The House King': 'Der Hauskönig', 'The Queen': 'Die Königin',
-    'The Tycoon': 'Der Tycoon', 'The Kingpin': 'Der Kingpin', 'The Phantom': 'Das Phantom', '♛ Owner only': '♛ Nur für Owner', '♛ THE HOUSE WINS ♛': '♛ DAS HAUS GEWINNT ♛'
+    'The Tycoon': 'Der Tycoon', 'The Kingpin': 'Der Kingpin', 'The Phantom': 'Das Phantom', '♛ Owner only': '♛ Nur für Owner', '♛ THE HOUSE WINS ♛': '♛ DAS HAUS GEWINNT ♛',
+    'Your own portrait': 'Dein eigenes Porträt', 'The Captain': 'Der Kapitän', 'The Gambler': 'Der Glücksspieler', 'The Detective': 'Der Detektiv',
+    'Your picture on your nameplate: a drawn character, or a frame around your own portrait. Everyone at your table sees it.': 'Dein Bild auf dem Namensschild: eine gezeichnete Figur oder ein Rahmen um dein eigenes Porträt. Alle an deinem Tisch sehen es.'
   };
 
   Object.assign(DE, {

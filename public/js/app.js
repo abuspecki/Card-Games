@@ -320,13 +320,16 @@
   const initials = (name) => String(name || '?').slice(0, 2).toUpperCase();
   // Portraits: 'pf:<frame>' draws a frame around the initials; anything else
   // (older emoji portraits) is shown as it is.
-  function avatarMarkup(av, name, letters = 2) {
-    const ini = String(name || '?').slice(0, letters).toUpperCase();
-    if (av && av.startsWith('pf:')) return `<span class="pf pf-${esc(av.slice(3))}"><b>${esc(ini)}</b></span>`;
-    // drawn portraits ('pt:king' …)
+  // Everyone has a drawn portrait (made from the name) instead of initials; a frame skin ('pf:…')
+  // goes around it, a portrait skin ('pt:…') replaces it. Older emoji portraits are shown as they are.
+  function avatarMarkup(av, name) {
+    const own = () => (window.PortraitFor ? `<span class="dp">${PortraitFor(String(name || '?'))}</span>` : esc(String(name || '?').slice(0, 2).toUpperCase()));
     if (av && av.startsWith('pt:') && window.Portraits && Portraits[av.slice(3)]) return `<span class="pt pt-${esc(av.slice(3))}">${Portraits[av.slice(3)]}</span>`;
-    return esc(av || ini);
+    if (av && av.startsWith('pf:')) return `<span class="pf pf-${esc(av.slice(3))}"><b class="pf-in">${own()}</b></span>`;
+    if (av) return esc(av);
+    return own();
   }
+
   // Titles: 't:<word>' is written before the name; older emoji badges stay as marks.
   function titleMarkup(b) {
     if (!b) return '';
@@ -1807,7 +1810,7 @@
     felt: ['Table felt', 'The cloth of every table you sit at — on your screen.'],
     background: ['Backgrounds', 'The wallpaper of the club and the rooms — on your screen.'],
     chips: ['Chip sets', 'Your chips when you bet — everyone at your table sees them.'],
-    avatar: ['Portraits', 'A frame around your initials on your nameplate — everyone at your table sees it.'],
+    avatar: ['Portraits', 'Your picture on your nameplate: a drawn character, or a frame around your own portrait. Everyone at your table sees it.'],
     badge: ['Titles', 'A title written before your name — everyone at your table and on your profile sees it.'],
     chesspieces: ['Chess pieces', 'Your chess set — your opponent sees your pieces too. From the Chess box.'],
     chessboard: ['Chess boards', 'The board you play chess on — on your screen. From the Chess box.'],
@@ -1992,7 +1995,7 @@
     if (!isGesture) {
       const def = h('div', 'shop-item' + (!equipped ? ' on' : ''));
       def.appendChild(shopPreview({ slot, preview: 'classic' }));
-      def.appendChild(h('b', '', slot === 'badge' ? 'No title' : slot === 'tag' ? 'No tag' : slot === 'avatar' ? 'Initials' : slot === 'victory' ? 'No effect' : 'House classic'));
+      def.appendChild(h('b', '', slot === 'badge' ? 'No title' : slot === 'tag' ? 'No tag' : slot === 'avatar' ? 'Your own portrait' : slot === 'victory' ? 'No effect' : 'House classic'));
       def.appendChild(h('em', '', 'Free'));
       const db = h('button', 'pill', equipped ? 'Use' : 'In use');
       db.disabled = !equipped;

@@ -109,5 +109,78 @@
   defs.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
   defs.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ptGlint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>';
   (document.body || document.documentElement).appendChild(defs);
+  // ----- extra portraits for the box -----
+  P.captain = `<svg viewBox="0 0 100 100" class="ptsvg"><defs>${skin('ptcS')}${gold('ptcG')}
+      <radialGradient id="ptcBg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#2F6FA8"/><stop offset="1" stop-color="#0C2440"/></radialGradient></defs>
+    <rect width="100" height="100" fill="url(#ptcBg)"/>
+    <path d="M10 100 Q14 76 50 72 Q86 76 90 100 Z" fill="#14254A"/>
+    <path d="M40 73 L50 86 L60 73" fill="#FBF8F0"/><path d="M30 86 h10 M60 86 h10" stroke="url(#ptcG)" stroke-width="3"/>
+    <ellipse cx="50" cy="52" rx="16" ry="19" fill="url(#ptcS)"/>
+    <path d="M35 58 Q36 72 50 74 Q64 72 65 58 Q60 64 50 64 Q40 64 35 58 Z" fill="#E8E4DA"/>
+    <ellipse cx="44" cy="51" rx="1.9" ry="2.2" fill="#2A1A10"/><ellipse cx="56" cy="51" rx="1.9" ry="2.2" fill="#2A1A10"/>
+    <path d="M30 38 Q32 24 50 23 Q68 24 70 38 Z" fill="#FBF8F0"/><rect x="28" y="36" width="44" height="6" rx="3" fill="#0D0D10"/>
+    <path d="M46 28 h8 l-2 5 h-4 z" fill="url(#ptcG)"/>
+  </svg>`;
+  P.gambler = `<svg viewBox="0 0 100 100" class="ptsvg"><defs>${skin('ptgS')}
+      <radialGradient id="ptgBg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#A8642A"/><stop offset="1" stop-color="#3A1C08"/></radialGradient></defs>
+    <rect width="100" height="100" fill="url(#ptgBg)"/>
+    <path d="M10 100 Q14 76 50 72 Q86 76 90 100 Z" fill="#5A3A20"/>
+    <path d="M40 74 L50 92 L60 74 Z" fill="#E9E0CC"/><path d="M47 76 h6 l-3 8 z" fill="#B3192A"/>
+    <path d="M70 80 l8 -12 l6 3 l-8 12 z" fill="#FBF8F0" stroke="#999" stroke-width=".6"/><text x="76" y="80" font-size="7" font-weight="800" fill="#B3192A" transform="rotate(30 76 80)">A</text>
+    <ellipse cx="50" cy="54" rx="15.5" ry="18.5" fill="url(#ptgS)"/>
+    <path d="M38 64 Q50 70 62 64 Q58 72 50 72 Q42 72 38 64 Z" fill="#6B4024"/>
+    <ellipse cx="44" cy="53" rx="1.8" ry="2.1" fill="#2A1A10"/><ellipse cx="56" cy="53" rx="1.8" ry="2.1" fill="#2A1A10"/>
+    <path d="M12 40 Q30 44 50 42 Q70 44 88 40 Q80 48 50 47 Q20 48 12 40 Z" fill="#4A2A14"/>
+    <path d="M32 42 Q32 20 50 18 Q68 20 68 42 Q60 38 50 38 Q40 38 32 42 Z" fill="#5E3A1C"/>
+    <path d="M33 37 Q50 33 67 37" stroke="#2A160A" stroke-width="3" fill="none"/>
+  </svg>`;
+  P.detective = `<svg viewBox="0 0 100 100" class="ptsvg"><defs>${skin('ptdS')}
+      <radialGradient id="ptdBg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#5A5E66"/><stop offset="1" stop-color="#1A1C20"/></radialGradient></defs>
+    <rect width="100" height="100" fill="url(#ptdBg)"/>
+    <path d="M8 100 Q12 74 50 70 Q88 74 92 100 Z" fill="#8A6A44"/>
+    <path d="M30 76 L50 96 L44 74 Z M70 76 L50 96 L56 74 Z" fill="#6E5234"/>
+    <ellipse cx="50" cy="53" rx="15.5" ry="18.5" fill="url(#ptdS)"/>
+    <ellipse cx="44" cy="52" rx="1.8" ry="2.1" fill="#2A1A10"/><ellipse cx="56" cy="52" rx="1.8" ry="2.1" fill="#2A1A10"/>
+    <path d="M44 63 Q50 65 56 63" stroke="#8A3B2E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M16 40 Q50 32 84 40 Q76 45 50 44 Q24 45 16 40 Z" fill="#2A2A30"/>
+    <path d="M32 41 Q32 22 50 20 Q68 22 68 41 Q60 36 50 36 Q40 36 32 41 Z" fill="#33333A"/>
+    <path d="M44 22 Q50 28 56 22" stroke="#1A1A1E" stroke-width="2" fill="none"/><path d="M33 36 Q50 31 67 36" stroke="#8A1C24" stroke-width="3" fill="none"/>
+  </svg>`;
+
+  // ----- everyone's own portrait: drawn from the name, always the same for the same name -----
+  const SKINS = [['#F9DDC7', '#E2B091'], ['#EFC7A2', '#C99268'], ['#C98E62', '#9C6640'], ['#8A5A38', '#5E3A22'], ['#F3D2B6', '#D9A884']];
+  const HAIR = ['#1E1612', '#4A2E1C', '#8A5A2E', '#C9A04F', '#B8452A', '#9A9A9E', '#2A2440'];
+  const SHIRT = ['#1E4632', '#2B4C8C', '#7A1F2C', '#4A2A6A', '#2A2A30', '#8A5A1C', '#1F6B6B'];
+  const BG = [['#2F6B4C', '#0D2A1C'], ['#2C4F8F', '#0E1A36'], ['#7A3A2A', '#2A0E08'], ['#5A3A86', '#1C0E30'], ['#3E5A5E', '#121E20'], ['#8A6A2A', '#2E220A']];
+  function hash(name) { let h = 2166136261; for (const ch of String(name || '?')) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; }
+  const cache = new Map();
+  function byName(name) {
+    if (cache.has(name)) return cache.get(name);
+    let h = hash(name);
+    const take = (n) => { const v = h % n; h = (Math.floor(h / n) ^ Math.imul(h, 2654435761)) >>> 0; return v; };
+    const [sk, skD] = SKINS[take(SKINS.length)], hair = HAIR[take(HAIR.length)], shirt = SHIRT[take(SHIRT.length)], [bg1, bg2] = BG[take(BG.length)];
+    const style = take(4), beard = take(4) === 0, glasses = take(5) === 0;
+    const id = 'dp' + hash(name).toString(36);
+    const hairBack = style === 1 ? `<path d="M30 30 Q24 54 28 74 Q36 78 50 78 Q64 78 72 74 Q76 54 70 30 Q60 18 50 19 Q40 18 30 30 Z" fill="${hair}"/>` : '';
+    const hairTop = style === 0 ? `<path d="M33 46 Q31 24 50 23 Q69 24 67 46 Q64 34 56 32 Q48 36 40 33 Q35 38 33 46 Z" fill="${hair}"/>`
+      : style === 1 ? `<path d="M34 46 Q34 27 50 26 Q66 27 66 46 Q60 34 50 34 Q40 34 34 46 Z" fill="${hair}"/>`
+        : style === 2 ? `<path d="M33 44 Q30 22 50 22 Q70 22 67 44 Q66 36 62 33 Q58 30 50 30 Q42 30 38 33 Q34 36 33 44 Z" fill="${hair}"/>${[36, 43, 50, 57, 64].map((x) => `<circle cx="${x}" cy="${26 + Math.abs(x - 50) / 4}" r="4.5" fill="${hair}"/>`).join('')}`
+          : `<path d="M34 42 Q36 26 50 25 Q64 26 66 42 Q58 32 50 32 Q42 32 34 42 Z" fill="${hair}" opacity=".85"/>`;
+    const svg = `<svg viewBox="0 0 100 100" class="ptsvg"><defs><radialGradient id="${id}b" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></radialGradient>
+        <radialGradient id="${id}s" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="${sk}"/><stop offset="1" stop-color="${skD}"/></radialGradient></defs>
+      <rect width="100" height="100" fill="url(#${id}b)"/>${hairBack}
+      <path d="M12 100 Q16 76 50 72 Q84 76 88 100 Z" fill="${shirt}"/><path d="M42 73 L50 82 L58 73" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+      <rect x="44" y="64" width="12" height="11" rx="5" fill="${skD}"/>
+      <ellipse cx="50" cy="50" rx="16" ry="19" fill="url(#${id}s)"/>
+      ${beard ? `<path d="M35 54 Q36 70 50 72 Q64 70 65 54 Q60 63 50 63 Q40 63 35 54 Z" fill="${hair}"/>` : ''}
+      <ellipse cx="44" cy="49" rx="1.9" ry="2.3" fill="#1E1410"/><ellipse cx="56" cy="49" rx="1.9" ry="2.3" fill="#1E1410"/>
+      ${glasses ? '<circle cx="44" cy="49" r="5" fill="none" stroke="#1A1A1E" stroke-width="1.6"/><circle cx="56" cy="49" r="5" fill="none" stroke="#1A1A1E" stroke-width="1.6"/><path d="M49 49 h2" stroke="#1A1A1E" stroke-width="1.6"/>' : ''}
+      <path d="M45 60 Q50 63 55 60" stroke="#7A3A2E" stroke-width="1.6" fill="none" stroke-linecap="round"/>${hairTop}
+    </svg>`;
+    cache.set(name, svg);
+    return svg;
+  }
+
   window.Portraits = P;
+  window.PortraitFor = byName;
 })();
