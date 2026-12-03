@@ -362,7 +362,16 @@
     "The House's Crown": 'Die Krone des Hauses', 'Royal Obsidian': 'Königlicher Obsidian', 'Imperial Velvet': 'Imperial-Samt', 'The House King': 'Der Hauskönig', 'The Queen': 'Die Königin',
     'The Tycoon': 'Der Tycoon', 'The Kingpin': 'Der Kingpin', 'The Phantom': 'Das Phantom', '♛ Owner only': '♛ Nur für Owner', '♛ THE HOUSE WINS ♛': '♛ DAS HAUS GEWINNT ♛',
     'Your own portrait': 'Dein eigenes Porträt', 'The Captain': 'Der Kapitän', 'The Gambler': 'Der Glücksspieler', 'The Detective': 'Der Detektiv',
-    'Your picture on your nameplate: a drawn character, or a frame around your own portrait. Everyone at your table sees it.': 'Dein Bild auf dem Namensschild: eine gezeichnete Figur oder ein Rahmen um dein eigenes Porträt. Alle an deinem Tisch sehen es.'
+    'Your picture on your nameplate: a drawn character, or a frame around your own portrait. Everyone at your table sees it.': 'Dein Bild auf dem Namensschild: eine gezeichnete Figur oder ein Rahmen um dein eigenes Porträt. Alle an deinem Tisch sehen es.',
+    'The Treasury': 'Die Schatzkammer',
+    'Open a box, find a skin': 'Öffne eine Box, finde einen Skin',
+    "You always get a skin you don't own yet. Look inside before you open one.": 'Du bekommst immer einen Skin, den du noch nicht hast. Schau vorher rein, was drin ist.',
+    'Your collection': 'Deine Sammlung',
+    'Every category in one box': 'Alle Kategorien in einer Box',
+    'One box for every category': 'Eine Box für jede Kategorie',
+    'Pay with coins': 'Mit Münzen bezahlen',
+    'Pay with chips': 'Mit Chips bezahlen',
+    "The Members' Lounge": 'Die Mitglieder-Lounge'
   };
 
   Object.assign(DE, {

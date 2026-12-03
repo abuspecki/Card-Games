@@ -1372,9 +1372,14 @@
     if (tab) loungeTab = tab;
     await loadWallet();
     openModal((card) => {
-      modalHead(card, `The Members' Lounge`, `Good evening, <em>${esc(App.account.username)}</em>`);
+      const head = h('div', 'lg-head');
+      head.innerHTML = `<span class="lg-av">${myAvatar()}</span>
+        <div class="lg-hi"><small>The Members' Lounge</small><h2 class="modal-title">${greeting()}, <em>${esc(App.account.username)}</em></h2></div>
+        <div class="lg-bal"></div>`;
+      card.appendChild(head);
       const body = h('div', 'lounge-body');
-      tabs(card, [['wallet', 'Wallet'], ['quests', 'Quests'], ['shop', 'The Shop'], ['collection', 'Collection'], ['friends', 'Friends'], ['profile', 'Profile']], (k) => { loungeTab = k; paintLounge(body); }, loungeTab);
+      const T = (ico, label) => `<i class="lt-ico">${LOUNGE_ICONS[ico]}</i><span>${label}</span>`;
+      tabs(card, [['wallet', T('wallet', 'Wallet')], ['quests', T('quests', 'Quests')], ['shop', T('shop', 'The Shop')], ['collection', T('collection', 'Collection')], ['friends', T('friends', 'Friends')], ['profile', T('profile', 'Profile')]], (k) => { loungeTab = k; paintLounge(body); }, loungeTab).classList.add('lg-tabs');
       card.appendChild(body);
       const foot = h('div', 'lounge-foot');
       if (App.account.isOwner) foot.appendChild(h('a', 'btn btn-outline', 'Owner dashboard')).setAttribute('href', '/admin');
@@ -1386,12 +1391,37 @@
       foot.appendChild(out);
       card.appendChild(foot);
       paintLounge(body);
-    }, { wide: true });
+    }, { wide: true, theme: 'lounge' });
   }
   App.openLounge = openLounge;
 
+  // small line icons for the lounge tabs
+  const LOUNGE_ICONS = {
+    wallet: '<svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><circle cx="16" cy="13.5" r="1.3"/></svg>',
+    quests: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg>',
+    shop: '<svg viewBox="0 0 24 24"><path d="M4 11h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z"/><path d="M4 11V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/><path d="M10.5 11v3h3v-3"/></svg>',
+    collection: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="7" height="9" rx="1.3"/><rect x="13.5" y="5" width="7" height="9" rx="1.3"/><path d="M5 18h14M7 21h10"/></svg>',
+    friends: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.3"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="8" r="2.5"/><path d="M16.5 13.3c2.3.1 4 1.5 4.5 4"/></svg>',
+    profile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></svg>',
+  };
+  function paintLoungeHead() {
+    const el = document.querySelector('.modal-card.lounge .lg-bal');
+    const w = App.wallet;
+    if (!el || !w) return;
+    el.innerHTML = `<button data-lg-go="wallet" title="Chips"><i class="ico-chip"></i><b>${fmt(w.chips)}</b></button><button data-lg-go="shop" title="Coins"><i class="ico-coin"></i><b>${fmt(w.coins)}</b></button>`;
+    const av = document.querySelector('.modal-card.lounge .lg-av');
+    if (av) av.innerHTML = myAvatar();
+    el.querySelectorAll('[data-lg-go]').forEach((b) => { b.onclick = () => {
+      loungeTab = b.dataset.lgGo;
+      document.querySelectorAll('.modal-card.lounge .mtabs button').forEach((x, i) => x.classList.toggle('on', ['wallet', 'quests', 'shop', 'collection', 'friends', 'profile'][i] === loungeTab));
+      paintLounge(document.querySelector('.modal-card.lounge .lounge-body'));
+    }; });
+  }
   function paintLounge(body) {
     body.replaceChildren();
+    paintLoungeHead();
+    document.querySelectorAll('.modal-card.lounge .mtabs button').forEach((x, i) => x.classList.toggle('on', ['wallet', 'quests', 'shop', 'collection', 'friends', 'profile'][i] === loungeTab));
+    body.dataset.tab = loungeTab;
     if (loungeTab === 'wallet') paintWallet(body);
     else if (loungeTab === 'quests') paintQuests(body);
     else if (loungeTab === 'shop') paintShop(body);
@@ -1825,31 +1855,78 @@
   let boxFocus = null;   // a box whose preview to open right away
   const BOX_LOOK = { mystery: ['🎲', 'Mystery Box'], cardback: ['🂠', 'Card back box'], cardface: ['🃏', 'Card face box'], felt: ['🟩', 'Table felt box'], chips: ['🪙', 'Chip set box'],
     background: ['🖼️', 'Background box'], avatar: ['👤', 'Portrait box'], badge: ['🎩', 'Title box'], tag: ['🏷️', 'Tag box'], turn: ['⏳', 'Turn marker box'], victory: ['🎆', 'Victory effect box'], gesture: ['👋', 'Gesture box'], chess: ['♞', 'Chess box'] };
-  function paintBoxes(body) {
+  // Each box is a lacquered chest with gold fittings; the colour and the emblem tell them apart.
+  const CHEST_LOOK = {
+    mystery: ['#6B34A0', '#24093D', '?'], cardback: ['#2160A8', '#0A2247', '♠'], cardface: ['#3443A0', '#10184A', 'A'],
+    felt: ['#1F8452', '#08361F', '♣'], chips: ['#B02A44', '#4A0816', '◉'], background: ['#4A5260', '#14171D', '◆'],
+    avatar: ['#9A6630', '#3A200A', '♛'], badge: ['#8E2448', '#33081A', '✦'], tag: ['#17808A', '#05313A', '#'],
+    turn: ['#B4651F', '#472204', '↻'], victory: ['#C24A14', '#4E1602', '★'], gesture: ['#A8437A', '#40102C', '♥'], chess: ['#3A3A3E', '#0A0A0C', '♞'],
+  };
+  let chestN = 0;
+  function chestSvg(id) {
+    const [c1, c2, glyph] = CHEST_LOOK[id] || CHEST_LOOK.mystery;
+    const k = 'ch' + (++chestN);
+    return `<svg viewBox="0 0 120 104" aria-hidden="true"><defs>
+      <linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+      <linearGradient id="${k}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient>
+      <linearGradient id="${k}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1BF"/><stop offset=".35" stop-color="#E7BD5C"/><stop offset=".7" stop-color="#A9781F"/><stop offset="1" stop-color="#F4D488"/></linearGradient>
+      <radialGradient id="${k}m" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+      <ellipse cx="60" cy="98" rx="46" ry="5" fill="rgba(0,0,0,.45)"/>
+      <rect x="13" y="50" width="94" height="44" rx="5" fill="url(#${k}b)"/>
+      <rect x="13" y="50" width="94" height="44" rx="5" fill="none" stroke="rgba(0,0,0,.35)"/>
+      <rect x="27" y="50" width="9" height="44" fill="url(#${k}g)"/><rect x="84" y="50" width="9" height="44" fill="url(#${k}g)"/>
+      <rect x="10" y="88" width="100" height="7" rx="2.5" fill="url(#${k}g)"/>
+      <path d="M13 60 V54 Q13 50 17 50 H23 M107 60 V54 Q107 50 103 50 H97" fill="none" stroke="url(#${k}g)" stroke-width="3"/>
+      <g class="chest-lid">
+        <path d="M13 51 V36 Q13 13 60 11 Q107 13 107 36 V51 Z" fill="url(#${k}l)"/>
+        <path d="M18 34 Q20 18 60 16 Q86 17 97 25" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M27 51 V30 Q28 17 31.5 15.6 L36 14.6 Q34 19 36 30 V51 Z M93 51 V30 Q92 17 88.5 15.6 L84 14.6 Q86 19 84 30 V51 Z" fill="url(#${k}g)"/>
+        <rect x="10" y="46" width="100" height="7" rx="2.5" fill="url(#${k}g)"/>
+      </g>
+      <path d="M48 52 H72 V64 Q72 72 60 75 Q48 72 48 64 Z" fill="url(#${k}g)" stroke="rgba(80,50,5,.6)"/>
+      <circle cx="60" cy="61" r="9" fill="url(#${k}m)" stroke="rgba(255,240,200,.5)"/>
+      <text x="60" y="65.5" text-anchor="middle" font-family="'Cinzel','Playfair Display',Georgia,serif" font-weight="700" font-size="13" fill="#F6DC94">${glyph}</text>
+    </svg>`;
+  }
+  function boxContents(id) {
+    return App.shop.items.filter((i) => !i.retired && !i.earned && !i.owner && (id === 'mystery' || i.slot === id || (id === 'chess' && (i.slot === 'chesspieces' || i.slot === 'chessboard'))));
+  }
+  function boxCard(body, b, feature) {
     const w = App.wallet;
-    const grid = h('div', 'box-grid');
-    for (const b of Object.values(App.shop.boxes)) {
-      const [icon, name] = BOX_LOOK[b.id] || ['🎁', b.id];
-      const inside = App.shop.items.filter((i) => !i.retired && !i.earned && (b.id === 'mystery' || i.slot === b.id || (b.id === 'chess' && (i.slot === 'chesspieces' || i.slot === 'chessboard'))));
-      const have = inside.filter((i) => w.owned.includes(i.id)).length;
-      const card = h('div', 'box-card box-' + b.id + (have === inside.length ? ' complete' : ''));
-      card.innerHTML = `
-        <div class="chest"><div class="chest-lid"></div><div class="chest-body"></div><div class="chest-glow"></div><span class="chest-icon">${icon}</span></div>
-        <b>${esc(name)}</b>
-        <small class="box-count">${have} / ${inside.length} collected</small>`;
-      const row = h('div', 'box-pay');
-      for (const kind of ['coins', 'chips']) {
-        const btn = h('button', 'pill ' + (kind === 'coins' ? 'gold' : ''), `<i class="${kind === 'coins' ? 'ico-coin' : 'ico-chip'}"></i>${fmt(b[kind])}`);
-        btn.disabled = w[kind] < b[kind] || have === inside.length;
-        btn.onclick = () => openBox(body, b.id, kind, btn);
-        row.appendChild(btn);
-      }
-      card.appendChild(row);
-      const pv = h('button', 'link box-preview-btn', have === inside.length ? '✓ All collected' : '👁 What is inside?');
-      pv.onclick = () => boxPreview(body, b.id);
-      card.appendChild(pv);
-      grid.appendChild(card);
+    const name = (BOX_LOOK[b.id] || ['', b.id])[1];
+    const inside = boxContents(b.id);
+    const have = inside.filter((i) => w.owned.includes(i.id)).length;
+    const full = have === inside.length;
+    const pct = inside.length ? Math.round((have / inside.length) * 100) : 100;
+    const card = h('div', 'box-card box-' + b.id + (full ? ' complete' : '') + (feature ? ' box-feature' : ''));
+    card.innerHTML = `
+      <div class="chest">${chestSvg(b.id)}<div class="chest-glow"></div></div>
+      <div class="box-info">
+        ${feature ? '<small class="box-kicker">Every category in one box</small>' : ''}
+        <b class="box-name">${esc(name)}</b>
+        <div class="box-prog"><i style="width:${pct}%"></i></div>
+        <small class="box-count">${full ? '✓ All collected' : `${have} / ${inside.length} collected`}</small>
+        <div class="box-pay"></div>
+        <button class="link box-preview-btn">${full ? '✓ All collected' : '👁 What is inside?'}</button>
+      </div>`;
+    const row = card.querySelector('.box-pay');
+    for (const kind of ['coins', 'chips']) {
+      const btn = h('button', 'pay pay-' + kind, `<i class="${kind === 'coins' ? 'ico-coin' : 'ico-chip'}"></i><b>${fmt(b[kind])}</b>`);
+      btn.disabled = w[kind] < b[kind] || full;
+      btn.title = kind === 'coins' ? 'Pay with coins' : 'Pay with chips';
+      btn.onclick = () => openBox(body, b.id, kind, btn);
+      row.appendChild(btn);
     }
+    card.querySelector('.box-preview-btn').onclick = () => boxPreview(body, b.id);
+    return card;
+  }
+  function paintBoxes(body) {
+    const boxes = Object.values(App.shop.boxes);
+    const mystery = boxes.find((b) => b.id === 'mystery');
+    if (mystery) body.appendChild(boxCard(body, mystery, true));
+    body.appendChild(h('h4', 'tr-sub', 'One box for every category'));
+    const grid = h('div', 'box-grid');
+    for (const b of boxes) if (b.id !== 'mystery') grid.appendChild(boxCard(body, b, false));
     body.appendChild(grid);
     body.appendChild(h('p', 'fine', 'Play money only: coins and chips cannot be bought with real money or paid out. Dearer skins are rarer. You never get a skin twice.'));
     if (boxFocus) { const f = boxFocus; boxFocus = null; boxPreview(body, f); }
@@ -1888,7 +1965,7 @@
     const [rName, rColor] = RARITY[r.rarity];
     const ov = h('div', 'box-reveal box-' + boxId);
     ov.style.setProperty('--rc', rColor);
-    ov.innerHTML = `<div class="chest big shaking"><div class="chest-lid"></div><div class="chest-body"></div><div class="chest-glow"></div></div><div class="reveal hidden"></div>`;
+    ov.innerHTML = `<div class="chest big shaking">${chestSvg(boxId)}<div class="chest-glow"></div></div><div class="reveal hidden"></div>`;
     document.body.appendChild(ov);
     Sound.play('chips');
     setTimeout(() => {
@@ -1956,11 +2033,16 @@
   }
   function paintShop(body) {
     const w = App.wallet;
-    body.appendChild(h('div', 'shop-head', `<span>Your coins: <b><i class="ico-coin"></i>${fmt(w.coins)}</b></span>`));
-    body.appendChild(h('p', 'fine', esc(SLOT_INFO.boxes[1])));
-    const go = h('button', 'pill coll-link', '🗃️ To your collection');
+    const isOwner = !!(App.account && App.account.isOwner);
+    const all = App.shop.items.filter((i) => !i.retired && (!i.owner || isOwner));
+    const mine = all.filter((i) => w.owned.includes(i.id)).length;
+    const hero = h('div', 'tr-hero');
+    hero.innerHTML = `<div class="tr-text"><small>The Treasury</small><h3>Open a box, find a skin</h3>
+      <p>You always get a skin you don't own yet. Look inside before you open one.</p></div>`;
+    const go = h('button', 'coll-link', `<span>Your collection</span><b>${fmt(mine)} / ${fmt(all.length)}</b><i>→</i>`);
     go.onclick = () => { loungeTab = 'collection'; paintLounge(body); };
-    body.appendChild(go);
+    hero.appendChild(go);
+    body.appendChild(hero);
     paintBoxes(body);
   }
 
