@@ -146,6 +146,15 @@ const CATALOG = [
   { id: 'gesture-eyebrow', slot: 'gesture', name: 'A Raised Eyebrow', price: 300, preview: 'raises an eyebrow' },
   { id: 'gesture-watch', slot: 'gesture', name: 'Checks the Watch', price: 300, preview: 'checks the pocket watch' },
   { id: 'gesture-monocle', slot: 'gesture', name: 'The Monocle Drop', price: 500, preview: 'drops the monocle' },
+  // ----- the owner's collection: only owners have these (never in a box) -----
+  { id: 'fx-owner', slot: 'victory', name: "The House's Crown", price: 9999, preview: 'crown', animated: true, owner: true },
+  { id: 'chips-owner', slot: 'chips', name: 'Royal Obsidian', price: 9999, preview: 'obsidian', animated: true, owner: true },
+  { id: 'felt-owner', slot: 'felt', name: 'Imperial Velvet', price: 9999, preview: 'imperial', animated: true, owner: true },
+  { id: 'pt-king', slot: 'avatar', name: 'The House King', price: 9999, preview: 'pt:king', animated: true, owner: true },
+  { id: 'pt-queen', slot: 'avatar', name: 'The Queen', price: 9999, preview: 'pt:queen', animated: true, owner: true },
+  { id: 'pt-tycoon', slot: 'avatar', name: 'The Tycoon', price: 9999, preview: 'pt:tycoon', animated: true, owner: true },
+  { id: 'pt-kingpin', slot: 'avatar', name: 'The Kingpin', price: 9999, preview: 'pt:kingpin', animated: true, owner: true },
+  { id: 'pt-phantom', slot: 'avatar', name: 'The Phantom', price: 9999, preview: 'pt:phantom', animated: true, owner: true },
   // ----- chess: piece sets (both players see your pieces) and boards (your screen) -----
   { id: 'chessset-ebony', slot: 'chesspieces', name: 'Ebony & Boxwood', price: 450, preview: 'ebony' },
   { id: 'chessset-marble', slot: 'chesspieces', name: 'Marble', price: 700, preview: 'marble' },
@@ -211,7 +220,8 @@ const GESTURE_COOLDOWN = 4000;   // ms between gestures per player
 const rarityOf = (item) => (item.price >= 2500 ? 'legendary' : item.price >= 1200 ? 'epic' : item.price >= 500 ? 'rare' : 'common');
 const RARITIES = ['common', 'rare', 'epic', 'legendary'];
 const CHIPS_PER_BOX_COIN = 150;          // paying with chips: 150 chips per coin of the price
-const boxItems = (boxId) => CATALOG.filter((i) => !i.retired && !i.earned && (boxId === 'mystery' || i.slot === boxId || (boxId === 'chess' && CHESS_SLOTS.includes(i.slot))));
+const OWNER_ITEMS = CATALOG.filter((i) => i.owner).map((i) => i.id);
+const boxItems = (boxId) => CATALOG.filter((i) => !i.retired && !i.earned && !i.owner && (boxId === 'mystery' || i.slot === boxId || (boxId === 'chess' && CHESS_SLOTS.includes(i.slot))));
 // Everything that can be collected in a category (box skins and earned tags).
 const collectable = (slot) => CATALOG.filter((i) => !i.retired && i.slot === slot);
 const weight = (i) => 1 / i.price;
@@ -536,5 +546,5 @@ function rewardFor(r) {
 module.exports = {
   makeCoins, rewardFor, status, dailyAmount, dayString, CATALOG, ITEMS, SLOTS, SHOP_TABS, GESTURE_COOLDOWN,
   WELCOME_COINS, WELCOME_CHIPS, TABLE_DAILY_CAP, CHIPS_PER_COIN, EXCHANGE_FEE, CONVERT_RATE, COIN_TO_CHIPS, BUYCHIPS_MAX,
-  TOPUP_TO, BANKRUPT_GRANT, coinsForWin, BOXES, RARITIES, rarityOf, drawFromBox, boxChances, boxItems, collectable, CHIPS_PER_BOX_COIN, GIFT_MIN, GIFT_DAILY, GIFT_MIN_HANDS,
+  TOPUP_TO, BANKRUPT_GRANT, coinsForWin, BOXES, RARITIES, rarityOf, drawFromBox, boxChances, boxItems, collectable, OWNER_ITEMS, CHIPS_PER_BOX_COIN, GIFT_MIN, GIFT_DAILY, GIFT_MIN_HANDS,
 };

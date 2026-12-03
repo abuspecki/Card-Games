@@ -358,7 +358,9 @@
     'Leave in the middle of a game? You lose the game and the stake.': 'Mitten in der Partie gehen? Du verlierst die Partie und den Einsatz.',
     'You': 'Du', ': open table': ': offener Tisch', 'any ball except the 8': 'jede Kugel außer der 8', ': now the 8!': ': jetzt die 8!', ': Solids': ': Volle', ': Stripes': ': Halbe',
     'Spin': 'Effet', 'Follow': 'Nachläufer', 'Draw back': 'Rückzieher', 'Right': 'Rechts', 'Left': 'Links',
-    'Spin: tap where the cue hits the cue ball (top: follow, bottom: draw, sides: english). Double-tap to reset.': 'Effet: tippe, wo der Queue die Weiße trifft (oben: Nachläufer, unten: Rückzieher, seitlich: Effet). Doppeltippen setzt zurück.'
+    'Spin: tap where the cue hits the cue ball (top: follow, bottom: draw, sides: english). Double-tap to reset.': 'Effet: tippe, wo der Queue die Weiße trifft (oben: Nachläufer, unten: Rückzieher, seitlich: Effet). Doppeltippen setzt zurück.',
+    "The House's Crown": 'Die Krone des Hauses', 'Royal Obsidian': 'Königlicher Obsidian', 'Imperial Velvet': 'Imperial-Samt', 'The House King': 'Der Hauskönig', 'The Queen': 'Die Königin',
+    'The Tycoon': 'Der Tycoon', 'The Kingpin': 'Der Kingpin', 'The Phantom': 'Das Phantom', '♛ Owner only': '♛ Nur für Owner', '♛ THE HOUSE WINS ♛': '♛ DAS HAUS GEWINNT ♛'
   };
 
   Object.assign(DE, {

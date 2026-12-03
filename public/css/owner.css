@@ -1,0 +1,83 @@
+/* =========================================================
+   The owner's collection: the crown victory effect, drawn
+   portraits, the Royal Obsidian chip set and the Imperial felt.
+   ========================================================= */
+
+/* ----- victory effect: The House's Crown ----- */
+.fx-owner-flash { border-radius: 50%; background: radial-gradient(circle, rgba(255, 246, 200, .95) 0%, rgba(242, 193, 78, .55) 25%, rgba(242, 193, 78, .12) 50%, transparent 68%); mix-blend-mode: screen; }
+.fx-owner-rays { border-radius: 50%; mix-blend-mode: screen;
+  background: repeating-conic-gradient(rgba(255, 228, 140, .55) 0 7deg, transparent 7deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, rgba(0, 0, 0, .6) 45%, transparent 70%); mask: radial-gradient(circle, #000 18%, rgba(0, 0, 0, .6) 45%, transparent 70%); }
+.fx-owner-ring { border-radius: 50%; border-style: solid; border-color: #FFE38A; box-shadow: 0 0 24px rgba(255, 220, 120, .9), inset 0 0 18px rgba(255, 220, 120, .7); box-sizing: border-box; }
+.fx-owner-crown { filter: drop-shadow(0 0 18px rgba(255, 214, 90, .95)) drop-shadow(0 10px 14px rgba(0, 0, 0, .55)); z-index: 3; }
+.fx-owner-crown svg { width: 100%; height: 100%; overflow: visible; }
+.fx-owner-crown .fx-crown-glint { animation: fx-glint 1.4s ease-in-out .9s infinite; }
+@keyframes fx-glint { 0% { transform: translateX(-30px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(170px); opacity: 0; } }
+.fx-owner-coin { border-radius: 50%; z-index: 2; background: radial-gradient(circle at 35% 30%, #FFF6C4, #F2C14E 45%, #B07F17 80%, #7A520A);
+  box-shadow: inset 0 0 0 2px rgba(122, 82, 10, .6), 0 3px 6px rgba(0, 0, 0, .45); }
+.fx-owner-coin::after { content: '♛'; position: absolute; inset: 0; display: grid; place-items: center; color: #8A5E0E; font-size: 60%; font-weight: 900; }
+.fx-owner-spark { z-index: 4; background: radial-gradient(circle, #fff 0 18%, transparent 20%), conic-gradient(from 45deg, transparent 0 20deg, #FFF3B0 20deg 25deg, transparent 25deg 110deg, #FFF3B0 110deg 115deg, transparent 115deg 200deg, #FFF3B0 200deg 205deg, transparent 205deg 290deg, #FFF3B0 290deg 295deg, transparent 295deg);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); background: #FFF6C8; filter: drop-shadow(0 0 6px #FFD866); }
+.fx-owner-text { z-index: 5; white-space: nowrap; font: 900 1em 'Cinzel', 'Montserrat', serif; letter-spacing: .12em;
+  background: linear-gradient(180deg, #FFF8D2, #F7CF55 45%, #C9921E 70%, #FFE68A); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #6B4806) drop-shadow(0 0 14px rgba(255, 214, 90, .8)); }
+
+/* the shop / collection preview: a small crown that glows */
+.mini-fx[data-fx="crown"]::before { content: '♛'; position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); font-size: 40px; color: #F7CF55; text-shadow: 0 0 14px rgba(255, 214, 90, .9); animation: fx-mini-crown 2s ease-in-out infinite; }
+@keyframes fx-mini-crown { 50% { transform: translate(-50%, -58%) scale(1.12); text-shadow: 0 0 22px rgba(255, 214, 90, 1); } }
+
+/* ----- drawn portraits ----- */
+.pt { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px #E8C35A, 0 0 0 3px rgba(0, 0, 0, .5), 0 0 12px rgba(242, 193, 78, .45); }
+.pt .ptsvg { display: block; width: 100%; height: 100%; }
+.pt::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgba(255, 240, 190, .9) 80%, transparent 90%); -webkit-mask: radial-gradient(circle, transparent 66%, #000 68%); mask: radial-gradient(circle, transparent 66%, #000 68%); animation: pt-orbit 3.4s linear infinite; }
+@keyframes pt-orbit { to { transform: rotate(360deg); } }
+.pt .pt-rays { transform-origin: 50px 42px; animation: pt-rays 14s linear infinite; }
+@keyframes pt-rays { to { transform: rotate(360deg); } }
+.pt .pt-glint { animation: pt-glint 2.8s ease-in-out infinite; }
+@keyframes pt-glint { 0%, 55% { transform: translateX(-46px); } 100% { transform: translateX(46px); } }
+.pt .pt-star { transform-box: fill-box; transform-origin: center; animation: pt-twinkle 2.2s ease-in-out infinite; }
+.pt .pt-star.s1 { animation-delay: .4s; } .pt .pt-star.s2 { animation-delay: .9s; } .pt .pt-star.s3 { animation-delay: 1.3s; } .pt .pt-star.s4 { animation-delay: 1.7s; }
+@keyframes pt-twinkle { 0%, 100% { opacity: .2; transform: scale(.5); } 50% { opacity: 1; transform: scale(1.1); } }
+.pt .pt-gem { animation: pt-gem 1.8s ease-in-out infinite; }
+@keyframes pt-gem { 50% { fill: #FFFFFF; } }
+.pt .pt-glint2 { animation: pt-blink 3s ease-in-out infinite; }
+@keyframes pt-blink { 0%, 80%, 100% { opacity: 0; } 88% { opacity: .9; } }
+.pt .pt-shine { animation: pt-shine 2.6s ease-in-out infinite; }
+@keyframes pt-shine { 0%, 60% { transform: translateX(0); opacity: 0; } 70% { opacity: .9; } 100% { transform: translateX(9px); opacity: 0; } }
+.pt .pt-neon { animation: pt-neon 2s ease-in-out infinite; }
+@keyframes pt-neon { 0%, 100% { stroke: #FF3FD8; opacity: .45; } 50% { stroke: #3FF3FF; opacity: .9; } }
+.pt .pt-eye { animation: pt-eye 2.4s ease-in-out infinite; }
+@keyframes pt-eye { 50% { fill: #FFB23A; filter: drop-shadow(0 0 3px #FF4B3A); } }
+.pt-kingpin { box-shadow: 0 0 0 2px #FF3FD8, 0 0 0 3px rgba(0, 0, 0, .5), 0 0 14px rgba(63, 243, 255, .5); }
+.pt-phantom { box-shadow: 0 0 0 2px #C8202E, 0 0 0 3px rgba(0, 0, 0, .5), 0 0 14px rgba(200, 32, 46, .5); }
+.pt-queen { box-shadow: 0 0 0 2px #C9A4FF, 0 0 0 3px rgba(0, 0, 0, .5), 0 0 14px rgba(180, 120, 255, .5); }
+/* portraits fill the round avatar spots everywhere */
+.avatar .pt, .mini-avatar .pt, .big-avatar .pt, .mb-av .pt, .mini-av .pt, .nm-avatar .pt { width: 100%; height: 100%; }
+.avatar:has(.pt), .mini-avatar:has(.pt), .big-avatar:has(.pt), .mb-av:has(.pt), .nm-avatar:has(.pt) { padding: 0 !important; background: none !important; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .pt::after, .pt .pt-rays, .pt .pt-glint, .pt .pt-star, .pt .pt-gem, .pt .pt-glint2, .pt .pt-shine, .pt .pt-neon, .pt .pt-eye { animation: none; } }
+
+/* ----- Royal Obsidian chips: black stone, a turning gold edge ----- */
+@property --obs { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.chip.cs-obsidian { --bg: #0E0D12; --acc: #F2C14E;
+  background: repeating-conic-gradient(from var(--obs), #F7CF55 0 9deg, #0E0D12 9deg 30deg); animation: cs-obs 4s linear infinite; box-shadow: 0 0 6px rgba(242, 193, 78, .55), 0 4px 8px rgba(0, 0, 0, .5); }
+.chip.cs-obsidian::before { background: radial-gradient(circle at 35% 30%, #3A3446, #0E0D12 70%); box-shadow: inset 0 0 0 calc(var(--s) * .09) #0E0D12, inset 0 0 0 calc(var(--s) * .09 + 1.5px) #F2C14E; }
+.chip.cs-obsidian::after { color: #F7CF55; text-shadow: 0 0 4px rgba(242, 193, 78, .8); }
+@keyframes cs-obs { to { --obs: 360deg; } }
+
+/* ----- Imperial Velvet felt: deep purple velvet, gold crowns, a slow sheen ----- */
+body[data-felt="imperial"] .table .felt {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255, 230, 160, .10) 45%, transparent 60%) 0 0 / 300% 100%,
+    radial-gradient(circle at 50% 50%, rgba(242, 193, 78, .14) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    radial-gradient(circle at 25% 25%, rgba(242, 193, 78, .08) 0 1.5px, transparent 2.5px) 0 0 / 46px 46px,
+    radial-gradient(ellipse at 50% 45%, #4A1E6E, #2A0F42 55%, #12061E) !important;
+  animation: felt-imperial 9s linear infinite; }
+@keyframes felt-imperial { from { background-position: 150% 0, 0 0, 0 0, 0 0; } to { background-position: -150% 0, 0 0, 0 0, 0 0; } }
+body[data-felt="imperial"] .table .felt::before { background: radial-gradient(ellipse 55% 60% at 50% 38%, rgba(255, 235, 190, .14), transparent 70%), radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, .45) 100%) !important; }
+.mini-felt[data-felt="imperial"] { --f1: #5A2A86; --f2: #12061E; box-shadow: inset 0 0 0 2px rgba(242, 193, 78, .6); }
+@media (prefers-reduced-motion: reduce) { body[data-felt="imperial"] .table .felt, .chip.cs-obsidian { animation: none; } }
+
+/* owner items in the collection */
+.shop-item.owner-item { border-color: rgba(242, 193, 78, .7) !important; background: linear-gradient(160deg, rgba(242, 193, 78, .12), transparent 60%) !important; }
+.shop-item.owner-item em { color: #F2C14E !important; font-weight: 700; }

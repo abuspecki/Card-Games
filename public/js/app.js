@@ -323,6 +323,8 @@
   function avatarMarkup(av, name, letters = 2) {
     const ini = String(name || '?').slice(0, letters).toUpperCase();
     if (av && av.startsWith('pf:')) return `<span class="pf pf-${esc(av.slice(3))}"><b>${esc(ini)}</b></span>`;
+    // drawn portraits ('pt:king' …)
+    if (av && av.startsWith('pt:') && window.Portraits && Portraits[av.slice(3)]) return `<span class="pt pt-${esc(av.slice(3))}">${Portraits[av.slice(3)]}</span>`;
     return esc(av || ini);
   }
   // Titles: 't:<word>' is written before the name; older emoji badges stay as marks.
@@ -1933,6 +1935,7 @@
       box.appendChild(plate);
     } else if (item.slot === 'victory') {
       const fx = h('div', 'mini-fx', `<span class="mini-fx-play">${item.preview === 'classic' ? 'No effect' : '▶ Play'}</span>`);
+      fx.dataset.fx = item.preview;
       if (item.preview !== 'classic') fx.onclick = (e) => { e.stopPropagation(); window.Effects.play(item.preview, fx, 60, 70, { scale: 0.32 }); };
       box.appendChild(fx);
     } else if (item.slot === 'gesture') box.appendChild(h('span', 'mini-gesture', `<b>${esc(App.account.username)}</b> ${esc(item.preview)}`));
@@ -1965,9 +1968,10 @@
     const w = App.wallet;
     if (!collSets) { const r = await api('/api/quests'); collSets = r.ok ? r.data.sets || [] : []; if (r.ok) App.questSummary = r.data; }
     const achOf = (tag) => (App.questSummary ? App.questSummary.achievements.find((a) => a.tag === tag) : null);
-    const inSlot = (slot) => App.shop.items.filter((i) => i.slot === slot && !i.retired);
-    const total = App.shop.items.filter((i) => !i.retired).length;
-    const mine = App.shop.items.filter((i) => !i.retired && w.owned.includes(i.id)).length;
+    const isOwner = !!(App.account && App.account.isOwner);
+    const inSlot = (slot) => App.shop.items.filter((i) => i.slot === slot && !i.retired && (!i.owner || isOwner));
+    const total = App.shop.items.filter((i) => !i.retired && (!i.owner || isOwner)).length;
+    const mine = App.shop.items.filter((i) => !i.retired && (!i.owner || isOwner) && w.owned.includes(i.id)).length;
     body.appendChild(h('div', 'shop-head coll-head', `<span>Your collection: <b>${fmt(mine)} / ${fmt(total)}</b></span>`));
     const sub = h('div', 'subtabs');
     for (const slot of App.shop.slots) {
@@ -1997,7 +2001,7 @@
       grid.appendChild(def);
     }
     // Retired items are only shown to players who own them; owned first.
-    const items = App.shop.items.filter((i) => i.slot === slot && (!i.retired || w.owned.includes(i.id)))
+    const items = App.shop.items.filter((i) => i.slot === slot && (!i.retired || w.owned.includes(i.id)) && (!i.owner || isOwner))
       .sort((a, b) => w.owned.includes(b.id) - w.owned.includes(a.id));
     for (const item of items) {
       const owned = w.owned.includes(item.id);
@@ -2008,7 +2012,8 @@
       el.appendChild(h('b', '', esc(item.name)));
       const [rName, rColor] = RARITY[item.rarity || 'common'];
       const ach = item.earned ? achOf(item.id) : null;
-      el.appendChild(h('em', '', owned ? (item.retired ? 'Retired · still yours' : `<span style="color:${rColor}">${rName}</span> · yours`)
+      if (item.owner) el.classList.add('owner-item');
+      el.appendChild(h('em', '', item.owner ? '♛ Owner only' : owned ? (item.retired ? 'Retired · still yours' : `<span style="color:${rColor}">${rName}</span> · yours`)
         : item.earned ? `🏆 Achievement: <span class="ach-name"></span>` : `<span style="color:${rColor}">${rName}</span> · in the box`));
       if (ach) el.querySelector('.ach-name').textContent = ach.text;
       if (!owned) el.classList.add('locked');

@@ -139,7 +139,68 @@
     }
   }
 
-  const KINDS = { confetti, fireworks, goldrain, sakura, dragon };
+  // ---------- the owner's crown: flash, rays, shockwaves, a falling crown, a burst of spinning coins ----------
+  const CROWN = `<svg viewBox="0 0 160 120" aria-hidden="true"><defs>
+      <linearGradient id="fxcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8D2"/><stop offset=".35" stop-color="#F7CF55"/><stop offset=".7" stop-color="#C9921E"/><stop offset="1" stop-color="#7A520A"/></linearGradient>
+      <linearGradient id="fxcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset="1" stop-color="#A8740F"/></linearGradient></defs>
+    <path d="M12 96 L6 30 L42 62 L80 8 L118 62 L154 30 L148 96 Z" fill="url(#fxcG)" stroke="#6B4806" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="10" y="90" width="140" height="22" rx="6" fill="url(#fxcB)" stroke="#6B4806" stroke-width="3"/>
+    <circle cx="6" cy="28" r="7" fill="#FFF3B0" stroke="#6B4806" stroke-width="2"/><circle cx="80" cy="7" r="8" fill="#FFF3B0" stroke="#6B4806" stroke-width="2"/><circle cx="154" cy="28" r="7" fill="#FFF3B0" stroke="#6B4806" stroke-width="2"/>
+    <ellipse cx="80" cy="101" rx="9" ry="7" fill="#E0213A" stroke="#7A0B14" stroke-width="2"/><ellipse cx="48" cy="101" rx="6" ry="5" fill="#2B6CE0" stroke="#163C80" stroke-width="2"/><ellipse cx="112" cy="101" rx="6" ry="5" fill="#16A34A" stroke="#0B5A28" stroke-width="2"/>
+    <path d="M80 34 l8 14 l-8 14 l-8 -14 z" fill="#E0213A" stroke="#7A0B14" stroke-width="2"/>
+    <path class="fx-crown-glint" d="M20 40 L46 40 L30 110 L4 110 Z" fill="rgba(255,255,255,.55)"/>
+  </svg>`;
+  function crown(layer, x, y, s) {
+    const cy = y - 70 * s;
+    // 1. a flash of light
+    const flash = piece(layer, 'fx-owner-flash', x, cy, { width: 900 * s + 'px', height: 900 * s + 'px' });
+    done(flash)(flash.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: 0.12 }, { transform: 'translate(-50%,-50%) scale(1.3)', opacity: 0 }],
+      { duration: 1400, easing: 'ease-out', fill: 'both' }));
+    // 2. turning rays and shockwave rings
+    const rays = piece(layer, 'fx-owner-rays', x, cy, { width: 620 * s + 'px', height: 620 * s + 'px' });
+    done(rays)(rays.animate([{ transform: 'translate(-50%,-50%) rotate(0deg) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(40deg) scale(1)', opacity: 0.9, offset: 0.2 },
+      { transform: 'translate(-50%,-50%) rotate(110deg) scale(1.05)', opacity: 0.75, offset: 0.75 }, { transform: 'translate(-50%,-50%) rotate(150deg) scale(1.2)', opacity: 0 }], { duration: 3600, easing: 'linear', fill: 'both' }));
+    for (let i = 0; i < 3; i++) {
+      const ring = piece(layer, 'fx-owner-ring', x, cy, { width: 160 * s + 'px', height: 160 * s + 'px', borderWidth: 6 * s + 'px' });
+      done(ring)(ring.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(4.2)', opacity: 0 }],
+        { duration: 1300, delay: 380 + i * 260, easing: 'cubic-bezier(.1,.6,.3,1)', fill: 'both' }));
+    }
+    // 3. the crown falls, lands with a bounce, glows, and rises away
+    const c = piece(layer, 'fx-owner-crown', x, cy, { width: 170 * s + 'px', height: 128 * s + 'px' });
+    c.innerHTML = CROWN;
+    done(c)(c.animate([
+      { transform: `translate(-50%, calc(-50% - ${260 * s}px)) scale(.6) rotate(-14deg)`, opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(1.18) rotate(4deg)', opacity: 1, offset: 0.16 },
+      { transform: 'translate(-50%,-50%) scale(.94) rotate(-2deg)', offset: 0.22 },
+      { transform: 'translate(-50%,-50%) scale(1.04) rotate(0deg)', offset: 0.28 },
+      { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1, offset: 0.78 },
+      { transform: `translate(-50%, calc(-50% - ${120 * s}px)) scale(1.25)`, opacity: 0 },
+    ], { duration: 3800, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'both' }));
+    // 4. a burst of spinning gold coins when it lands
+    for (let i = 0; i < 46; i++) {
+      const size = rnd(20, 32) * s;
+      const coin = piece(layer, 'fx-owner-coin', x, cy + 30 * s, { width: size + 'px', height: size + 'px' });
+      const a = rnd(-170, -10) * Math.PI / 180, v = rnd(170, 420) * s;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v, fall = rnd(220, 380) * s, spin = rnd(2, 6) * 360;
+      done(coin)(coin.animate([
+        { transform: 'translate(-50%,-50%) rotateY(0deg) scale(.4)', opacity: 0 },
+        { transform: `translate(calc(-50% + ${dx * 0.6}px), calc(-50% + ${dy * 0.6}px)) rotateY(${spin * 0.4}deg) scale(1)`, opacity: 1, offset: 0.3 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + fall}px)) rotateY(${spin}deg) scale(.9)`, opacity: 0 },
+      ], { duration: rnd(1500, 2300), delay: 560 + rnd(0, 220), easing: 'cubic-bezier(.2,.6,.5,1)', fill: 'both' }));
+    }
+    // 5. sparkles and the words
+    for (let i = 0; i < 34; i++) {
+      const sp = piece(layer, 'fx-owner-spark', x + rnd(-230, 230) * s, cy + rnd(-170, 150) * s, { width: rnd(10, 22) * s + 'px', height: rnd(10, 22) * s + 'px' });
+      done(sp)(sp.animate([{ transform: 'translate(-50%,-50%) scale(0) rotate(0deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.2) rotate(45deg)', opacity: 1, offset: 0.4 },
+        { transform: 'translate(-50%,-50%) scale(0) rotate(90deg)', opacity: 0 }], { duration: rnd(600, 1000), delay: 500 + rnd(0, 2200), easing: 'ease-in-out', fill: 'both' }));
+    }
+    const txt = piece(layer, 'fx-owner-text', x, cy + 105 * s, { fontSize: 34 * s + 'px' });
+    txt.textContent = '♛ THE HOUSE WINS ♛';
+    done(txt)(txt.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0, letterSpacing: '.6em' }, { transform: 'translate(-50%,-50%) scale(1.08)', opacity: 1, letterSpacing: '.12em', offset: 0.25 },
+      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: 0.8 }, { transform: 'translate(-50%,-50%) scale(1.1)', opacity: 0 }], { duration: 3400, delay: 600, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' }));
+  }
+
+  const KINDS = { confetti, fireworks, goldrain, sakura, dragon, crown };
   function play(kind, container, x, y, opts = {}) {
     const fn = KINDS[kind];
     if (!fn || !container) return;

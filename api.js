@@ -41,6 +41,7 @@ function createApi(ctx) {
   const clientIp = (req) => String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   const bearer = (req) => String(req.headers.authorization || '').replace(/^Bearer /, '');
   const isOwner = (user) => !!user && ctx.owners.has(user.username.toLowerCase());
+  const ownerGifted = new Set();   // owners who got the owner's collection since the server started
 
   async function currentUser(req) {
     const token = bearer(req);
@@ -136,6 +137,11 @@ function createApi(ctx) {
     if (method === 'GET' && url === '/api/me') {
       const user = await currentUser(req);
       if (!user) return json(res, 401, { error: 'Not logged in' });
+      // owners get the owner's collection (once per server start is enough to check)
+      if (isOwner(user) && !ownerGifted.has(user.id)) {
+        ownerGifted.add(user.id);
+        for (const item of require('./coins').OWNER_ITEMS) await coins.grantItem(user.id, item).catch((e) => console.error('owner items', e));
+      }
       return json(res, 200, { username: user.username, isOwner: isOwner(user), mustChange: !!user.must_change, theme: await store.getTheme(user.id), stats: await store.userStats(user.id), seat: ctx.lobby.locate(user.id) });
     }
     // Change your own password. After an owner reset the old (temporary) one isn't asked again.
